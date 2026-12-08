@@ -982,6 +982,16 @@ select option{background:var(--ink-2)}
   .amb-topo i,.amb-blob{animation:none}
   .amb-lamp{display:none}
 }
+/* Phones and tablets: the same look, but painted once and kept still. Moving, masked, full-section layers
+   at 3x pixel density use hundreds of MB, and iOS Safari kills and reloads the page while scrolling. */
+@media (max-width:860px),(pointer:coarse){
+  .amb-topo{inset:0;transform:none;will-change:auto}
+  .amb-topo i{inset:0;animation:none}
+  .amb-blob{animation:none;will-change:auto}
+  .amb-lamp{display:none}
+  .amb-photo img{will-change:auto;transform:scale(1.08)}
+  .pg > .wrap,.svc img,.pstep,.pstep .dim,.map-in,.end-h,.hero h1 .l{will-change:auto}
+}
 
 /* ====== RESPONSIVE ====== */
 @media (max-width:1080px){
@@ -2714,7 +2724,8 @@ void main(){
 
 /* Living backgrounds: a relief map, two slow glows and a lamp behind every plain section */
 (function ambient(){
-  const T = 1100, dpr = Math.min(devicePixelRatio || 1, 2);
+  const lite = matchMedia("(max-width:860px),(pointer:coarse)").matches; // phones: static backgrounds, see CSS
+  const T = 1100, dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
   // One seamless relief-map tile: periodic value noise turned into contour lines (marching squares).
   // It is used as a mask, so the same tile serves the cream and the dark sections in their own colour.
   const cv = document.createElement("canvas"); cv.width = cv.height = T * dpr;
@@ -2755,7 +2766,7 @@ void main(){
     s.prepend(a);
     items.push({s, a, topo:a.querySelector(".amb-topo"), lamp:a.querySelector(".amb-lamp"), dots:a.querySelector(".amb-lamp i"), img:a.querySelector(".amb-photo img"), n, vis:false, x:-1, y:-1});
   });
-  if (!items.length) return;
+  if (!items.length || lite) return;
 
   let px = -1, py = -1, mouse = false, running = false;
   addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; mouse = true; px = e.clientX; py = e.clientY; }, {passive:true});
