@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://napravisajt.me/sitemap.xml
