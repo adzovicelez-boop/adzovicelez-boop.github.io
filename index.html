@@ -125,7 +125,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .nav .wrap{display:flex;justify-content:center}
 .nav-in{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;height:64px;padding:0 8px 0 22px;border-radius:999px;border:1px solid transparent;transition:background .4s,border-color .4s,max-width .6s var(--ease),box-shadow .4s;max-width:var(--max)}
 .nav.scrolled .nav-in{background:rgba(16,20,19,.94);border-color:var(--on-ink-3);max-width:980px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
-.logo{font:700 20px/1 var(--display);letter-spacing:-.04em;white-space:nowrap}
+.logo{font:700 20px/1 var(--display);letter-spacing:-.04em;white-space:nowrap;padding:12px 0;margin:-12px 0}
 .logo b{color:var(--sun)}
 .links{display:flex;gap:4px}
 .links a{padding:10px 14px;border-radius:999px;font-size:14.5px;color:var(--on-ink-2);transition:color .2s,background .2s}
@@ -734,7 +734,9 @@ a.hero-pill b{background:var(--sun);color:var(--sun-ink);border-radius:999px;pad
 .out.rv.in{transform:none}
 .out::before{content:"";position:absolute;right:-30%;top:-30%;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
 .out .tag{color:rgba(11,14,13,.7)}
-.out .sum{position:relative;font:700 clamp(48px,6vw,92px)/.95 var(--display);letter-spacing:-.05em;margin:24px 0 10px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--sun-ink)}
+.out{container-type:inline-size}
+/* the widest price ("730 – 1.130 €") always fits inside the card */
+.out .sum{position:relative;font:700 min(clamp(48px,6vw,92px),16.5cqw)/.95 var(--display);letter-spacing:-.05em;margin:24px 0 10px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--sun-ink)}
 .out p{position:relative;font-size:15px;color:rgba(11,14,13,.75)}
 .out .offer-line{font-size:16px;color:var(--sun-ink);margin-bottom:6px}
 .out .offer-line b{white-space:nowrap}
@@ -795,8 +797,8 @@ a.hero-pill b{background:var(--sun);color:var(--sun-ink);border-radius:999px;pad
 .prog-steps li.cur .num{background:var(--sun);border-color:var(--sun);color:var(--sun-ink);transform:scale(1.1)}
 .prog-steps li.done .num{background:var(--on-ink);border-color:var(--on-ink);color:var(--ink)}
 .count{margin-top:14px;font-size:13px;color:var(--on-ink-2)}
-.contact-row{margin-top:34px;padding-top:22px;border-top:1px solid var(--on-ink-3);font-size:15px;color:var(--on-ink-2);display:grid;gap:8px}
-.contact-row a{color:var(--on-ink);display:inline-flex;align-items:center;gap:10px}
+.contact-row{margin-top:34px;padding-top:22px;border-top:1px solid var(--on-ink-3);font-size:15px;color:var(--on-ink-2);display:grid;gap:0}
+.contact-row a{color:var(--on-ink);display:inline-flex;align-items:center;gap:10px;min-height:44px;justify-self:start}
 .contact-row a:hover{color:var(--sun)}
 .contact-row svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fcard{position:relative;padding:clamp(24px,3.4vw,44px);border-radius:28px;background:var(--ink-2);border:1px solid var(--on-ink-3);box-shadow:0 60px 120px -50px rgba(0,0,0,.8)}
@@ -900,6 +902,9 @@ select option{background:var(--ink-2)}
 .live-badge.show{transform:translateZ(110px)}
 .stage{perspective:none}
 .builder{perspective:1600px}
+/* The depth makes the phone look bigger and pushes it outward. On laptops, where the margin beside the
+   page is small, it moves in just enough to stay inside the screen (even while it tilts with the mouse). */
+@media (min-width:861px){.phone{right:max(-26px,calc(137px - max(0px,(100vw - var(--max)) / 2) - clamp(20px,4vw,48px)))}}
 /* Marquee ribbon leans in depth */
 .band{transform:perspective(900px) rotateX(24deg) rotate(-1.6deg)}
 .band.big{transform:perspective(1000px) rotateX(-20deg)}
@@ -991,6 +996,10 @@ select option{background:var(--ink-2)}
   .amb-lamp{display:none}
   .amb-photo img{will-change:auto;transform:scale(1.08)}
   .pg > .wrap,.svc img,.pstep,.pstep .dim,.map-in,.end-h,.hero h1 .l{will-change:auto}
+  /* a full-screen grain layer and blended glare are barely visible on a phone but cost a layer on every frame */
+  body::after,.tilt-g{display:none}
+  /* no masks on phones: each one doubles the memory of a full-height section */
+  .amb,.pg .amb{-webkit-mask-image:none;mask-image:none}
 }
 
 /* ====== RESPONSIVE ====== */
@@ -1067,6 +1076,12 @@ select option{background:var(--ink-2)}
   html{scroll-behavior:auto}
   .mani p.big .w,.inc li.rv,.cmp tbody tr,.stage,.pstep{transform:none!important}
   .inc li.rv{opacity:1}
+}
+/* Smallest phones (iPhone SE 1st gen, 320px): the top bar must fit with the menu button fully on screen */
+@media (max-width:360px){
+  .nav-in{padding:0 6px 0 14px;gap:8px}
+  .logo{font-size:17px}
+  .nav-r{gap:6px}
 }
 </style>
 </head>
@@ -1157,7 +1172,7 @@ select option{background:var(--ink-2)}
           <div class="bar-top"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b id="urlText"></b><span class="caret"></span></span></div>
           <div class="screen" id="bigScreen"></div>
         </div>
-        <div class="phone" id="phone"><div class="screen" id="phoneScreen"></div></div>
+        <div class="phone" id="bphone"><div class="screen" id="phoneScreen"></div></div>
         <div class="live-badge" id="liveBadge"><span class="dot"></span><span><b id="liveName">mrvica.me</b> <span data-i18n="b.live">is live</span></span></div>
       </div>
     </div>
@@ -1885,6 +1900,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => 1 - Math.pow(1 - t, 3);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(pointer:fine)").matches;
+// Phones and tablets: lighter effects (flat instead of 3D page turns, photos load only when needed)
+const LITE = matchMedia("(max-width:860px),(pointer:coarse)").matches;
 const IMG = id => `assets/img/${id}.jpg`;
 
 /* Mini websites: look and photos (texts come from T above). form = the form's "type of website".
@@ -2056,7 +2073,7 @@ function splitAll(){
 function buildBands(){
   const fill = (id, arr, reps) => { const items = Array(reps).fill(arr).flat().map(x => `<li>${esc(x)}</li>`).join(""); $(id).innerHTML = `<ul>${items}</ul><ul>${items}</ul>`; };
   fill("#band1", T[lang].band, 1);
-  fill("#band2", T[lang].band2, 3);
+  fill("#band2", T[lang].band2, LITE ? 2 : 3); // phones: shorter strip, still twice the screen width
 }
 
 /* Manifesto words */
@@ -2400,7 +2417,7 @@ document.addEventListener("click", e => {
    Every frame first READS where things are, then WRITES only transforms and opacity.
    Reading and writing are never mixed, so the browser never has to redo the layout mid-frame. */
 const D3 = !!document.getElementById("terrain");
-const nav = $("#nav"), prog = $("#prog"), frame = $("#frame"), phone = $("#phone"), mbar = $("#mbar"), sheetEl = $("#sheet");
+const nav = $("#nav"), prog = $("#prog"), frame = $("#frame"), phone = $("#bphone"), mbar = $("#mbar"), sheetEl = $("#sheet");
 const heroRow = $("#heroRow");
 const mani = $("#why"), maniNum = $(".mani-num");
 const svcImgs = $$(".svc img"), svcCards = svcImgs.map(i => i.parentElement), psteps = $$(".pstep"), map = $("#map"), route = $(".route");
@@ -2482,7 +2499,7 @@ function frameAll(){
     if (!w || !inView(r)) return;
     const p = ease(clamp((vh - r.top) / (vh * .85)));
     if (p >= 1){ if (w.style.transform) w.style.transform = ""; return; }
-    w.style.transform = D3
+    w.style.transform = D3 && !LITE
       ? `perspective(1300px) translate3d(0,${((1 - p) * 140).toFixed(1)}px,0) rotateX(${((1 - p) * 30).toFixed(2)}deg)`
       : `translate3d(0,${((1 - p) * 90).toFixed(1)}px,0)`;
   });
@@ -2502,7 +2519,7 @@ function frameAll(){
   if (procIn) psteps.forEach((c, i) => {
     if (!psR[i + 1]) return;
     const k = clamp(1 - (psR[i + 1].top - pstepTop[i]) / psH[i]);
-    c.style.transform = D3 ? `perspective(1400px) rotateX(${(k * 24).toFixed(2)}deg) scale(${(1 - k * .07).toFixed(4)})` : `scale(${(1 - k * .07).toFixed(4)})`;
+    c.style.transform = D3 && !LITE ? `perspective(1400px) rotateX(${(k * 24).toFixed(2)}deg) scale(${(1 - k * .07).toFixed(4)})` : `scale(${(1 - k * .07).toFixed(4)})`;
     pdims[i].style.opacity = (k * .45).toFixed(3);
   });
   // Samples: vertical scroll moves the sites sideways
@@ -2703,7 +2720,8 @@ void main(){
   const U = n => gl.getUniformLocation(pr, n), uT = U("t"), uS = U("sc"), uA = U("asp"), uD = U("dpr"), uM = U("m"), uH = U("hgt");
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.clearColor(0, 0, 0, 0);
   const dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1);
-  function size(){ const w = cv.clientWidth, h = cv.clientHeight; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); gl.viewport(0, 0, cv.width, cv.height); }
+  // iOS fires "resize" whenever the address bar slides while scrolling: only rebuild the canvas if its size really changed
+  function size(){ const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr); if (w === cv.width && h === cv.height) return; cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
   size(); addEventListener("resize", size);
   let mx = 0, my = 0, tx = 0, ty = 0, pointer = false;
   addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; pointer = true; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, {passive:true});
@@ -2719,15 +2737,19 @@ void main(){
   }
   cv.classList.add("on");
   if (reduce){ draw(t0); return; }
-  (function loop(now){ if (scrollY < innerHeight * 1.6 && !document.hidden) draw(now); requestAnimationFrame(loop); })(t0);
+  // if the phone takes the graphics memory back (low memory, app switching), the landscape fades out quietly instead of breaking
+  let lost = false;
+  cv.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; cv.classList.remove("on"); });
+  (function loop(now){ if (lost) return; if (scrollY < innerHeight * 1.6 && !document.hidden) draw(now); requestAnimationFrame(loop); })(t0);
 })();
 
 /* Living backgrounds: a relief map, two slow glows and a lamp behind every plain section */
 (function ambient(){
-  const lite = matchMedia("(max-width:860px),(pointer:coarse)").matches; // phones: static backgrounds, see CSS
-  const T = 1100, dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
+  const lite = LITE; // phones: still backgrounds and no masks, see CSS
+  const T = 1100, dpr = lite ? 1 : Math.min(devicePixelRatio || 1, 2);
   // One seamless relief-map tile: periodic value noise turned into contour lines (marching squares).
-  // It is used as a mask, so the same tile serves the cream and the dark sections in their own colour.
+  // Computers use it as a mask, so the same tile serves the cream and the dark sections in their own colour.
+  // Phones get two ready-coloured copies as plain backgrounds instead: masks over tall sections cost a lot of memory.
   const cv = document.createElement("canvas"); cv.width = cv.height = T * dpr;
   const cx = cv.getContext("2d");
   let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -2748,7 +2770,14 @@ void main(){
     }
     cx.stroke();
   }
-  cv.toBlob(b => { if (b) document.documentElement.style.setProperty("--topo", `url(${URL.createObjectURL(b)})`); });
+  const INK_LINE = "rgba(11,14,13,.085)", PAPER_LINE = "rgba(243,239,231,.07)";
+  const publish = (c, name) => c.toBlob(b => { if (b) document.documentElement.style.setProperty(name, `url(${URL.createObjectURL(b)})`); });
+  if (!lite) publish(cv, "--topo");
+  else [["--topo-p", INK_LINE], ["--topo-k", PAPER_LINE]].forEach(([name, col]) => {
+    const c = document.createElement("canvas"); c.width = c.height = cv.width;
+    const x = c.getContext("2d"); x.drawImage(cv, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height);
+    publish(c, name);
+  });
 
   // [section, tone (p = cream, k = dark), optional Montenegro photo]
   const plan = [["#why","p"],["#services","p"],["#process","k","1635062038336-fb7cd81ae7e8"],["#work","p"],["#maps","k"],["#included","p"],["#price","k","1702830499141-a0634d87d6af"],["#compare","p"],["#faq","p"]];
@@ -2761,8 +2790,10 @@ void main(){
     const off = `${n * 317 % T}px ${n * 541 % T}px`;
     a.innerHTML = (photo ? `<div class="amb-photo"><img src="assets/img/${photo}.jpg" alt="" loading="lazy" decoding="async"></div>` : "")
       + `<div class="amb-blob a" style="animation-delay:-${n * 7}s"></div><div class="amb-blob b" style="animation-delay:-${n * 11}s"></div>`
-      + `<div class="amb-topo"><i style="background:${tone === "p" ? "rgba(11,14,13,.085)" : "rgba(243,239,231,.07)"};-webkit-mask:var(--topo) ${off}/${T}px ${T}px repeat;mask:var(--topo) ${off}/${T}px ${T}px repeat;animation-direction:${n % 2 ? "reverse" : "normal"};animation-delay:-${n * 13}s"></i></div>`
-      + `<div class="amb-lamp"><i></i></div>`;
+      + (lite
+        ? `<div class="amb-topo"><i style="background:var(--topo-${tone}) ${off}/${T}px ${T}px repeat"></i></div>`
+        : `<div class="amb-topo"><i style="background:${tone === "p" ? INK_LINE : PAPER_LINE};-webkit-mask:var(--topo) ${off}/${T}px ${T}px repeat;mask:var(--topo) ${off}/${T}px ${T}px repeat;animation-direction:${n % 2 ? "reverse" : "normal"};animation-delay:-${n * 13}s"></i></div>`
+          + `<div class="amb-lamp"><i></i></div>`);
     s.prepend(a);
     items.push({s, a, topo:a.querySelector(".amb-topo"), lamp:a.querySelector(".amb-lamp"), dots:a.querySelector(".amb-lamp i"), img:a.querySelector(".amb-photo img"), n, vis:false, x:-1, y:-1});
   });
@@ -2842,15 +2873,17 @@ if (!reduce && !fine && window.DeviceOrientationEvent){
     // iPhone needs a yes once, asked after the first tap (only if tilt isn't already coming through)
     addEventListener("touchend", () => { if (!G.on) DeviceOrientationEvent.requestPermission().catch(() => {}); }, {once:true});
   }
-  const stage = $(".stage");
+  const stage = $(".stage"), tilts = $$("[data-tilt]"), seen = new Set([stage]);
+  // only what is on screen is touched each frame
+  const tio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+  seen.clear(); tio.observe(stage); tilts.forEach(el => tio.observe(el));
   let gx = 0, gy = 0;
   (function loop(){
-    if (G.on){
+    if (G.on && seen.size && !document.hidden){
       gx += (G.x - gx) * .12; gy += (G.y - gy) * .12;
-      const r0 = stage.getBoundingClientRect();
-      if (r0.bottom > 0 && r0.top < innerHeight){ stage.style.setProperty("--sy", (gx * 14).toFixed(2) + "deg"); stage.style.setProperty("--sx", (-gy * 9).toFixed(2) + "deg"); }
-      $$("[data-tilt].in").forEach(el => {
-        const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      if (seen.has(stage)){ stage.style.setProperty("--sy", (gx * 14).toFixed(2) + "deg"); stage.style.setProperty("--sx", (-gy * 9).toFixed(2) + "deg"); }
+      tilts.forEach(el => {
+        if (!seen.has(el) || !el.classList.contains("in")) return;
         el.style.setProperty("--ty", (gx * 14).toFixed(2) + "deg"); el.style.setProperty("--tx", (-gy * 10).toFixed(2) + "deg");
         el.style.setProperty("--gx", (50 + gx * 45).toFixed(1) + "%"); el.style.setProperty("--gy", (50 + gy * 45).toFixed(1) + "%");
       });
@@ -2865,7 +2898,9 @@ addEventListener("scroll", () => { if (smooth && smooth.running) return; if (!ti
 addEventListener("resize", () => { measure(); frameAll(); });
 addEventListener("load", () => {
   measure(); frameAll();
-  // prepare every photo in quiet moments, so none has to be decoded in the middle of a scroll
+  // Computers: prepare every photo in quiet moments, so none has to be decoded in the middle of a scroll.
+  // Phones keep lazy loading: decoding every photo at once fills the memory and iOS reloads the page.
+  if (LITE) return;
   const imgs = [...document.images], idle = window.requestIdleCallback || (f => setTimeout(f, 200));
   (function next(){ const im = imgs.shift(); if (!im) return; idle(() => { im.loading = "eager"; (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(next); }); })();
 });
