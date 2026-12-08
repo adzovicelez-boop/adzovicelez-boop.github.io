@@ -645,7 +645,7 @@ a.hero-pill b{background:var(--sun);color:var(--sun-ink);border-radius:999px;pad
 .work .url{font-size:12px;padding:4px 14px;min-width:40%}
 .work .ms{transition:transform 7s cubic-bezier(.45,0,.3,1)}
 @media (hover:hover){.work article:hover .ms{transform:translateY(calc(-100% + 62.5cqw))}}
-.work article.go .ms{transform:translateY(calc(-100% + 62.5cqw))}
+.work article.peek .ms{transform:translateY(calc(-100% + 62.5cqw))}
 .work .cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:20px}
 .work h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em}
 .work .cap span{font-size:14px;color:var(--on-paper-2)}
@@ -928,7 +928,7 @@ select option{background:var(--ink-2)}
 /* Map: tilts from top-down into 3D, the pin stands up */
 .map{perspective:560px;perspective-origin:50% 10%}
 .map-in{transform-style:preserve-3d}
-.pin.me{transform-origin:50% 100%;transform:translate(-50%,-100%) rotateX(calc(var(--mt,0deg) * -1))}
+.pin.me{z-index:5;transform-origin:50% 100%;transform:translate(-50%,-100%) translateZ(2px) rotateX(calc(var(--mt,0deg) * -1))}
 .bld{position:absolute;width:var(--w);height:var(--d);transform-style:preserve-3d;transform:translateZ(0)}
 .bld i{position:absolute;inset:0;background:#d9d3c6;transform:translateZ(var(--h));box-shadow:0 0 0 1px rgba(0,0,0,.04)}
 .bld b{position:absolute;left:0;right:0;bottom:0;height:var(--h);background:#c9c2b3;transform-origin:50% 100%;transform:rotateX(-90deg)}
@@ -1249,7 +1249,7 @@ select option{background:var(--ink-2)}
         </svg>
         <span class="bld" style="left:6%;top:3%;--w:9%;--d:7%;--h:34px"><b></b><u></u><i></i></span>
         <span class="bld" style="left:31%;top:4%;--w:6%;--d:9%;--h:22px"><b></b><u></u><i></i></span>
-        <span class="bld" style="left:50%;top:22%;--w:8%;--d:6%;--h:46px"><b></b><u></u><i></i></span>
+        <span class="bld" style="left:63%;top:16%;--w:8%;--d:6%;--h:46px"><b></b><u></u><i></i></span>
         <span class="bld" style="left:58%;top:4%;--w:7%;--d:6%;--h:28px"><b></b><u></u><i></i></span>
         <span class="bld" style="left:78%;top:34%;--w:10%;--d:8%;--h:30px"><b></b><u></u><i></i></span>
         <span class="bld" style="left:4%;top:40%;--w:10%;--d:8%;--h:24px"><b></b><u></u><i></i></span>
@@ -2068,8 +2068,8 @@ function buildWork(){
   }).join("") + `<article class="end" aria-hidden="false"><h3>${esc(T[lang]["wk.endT"])}</h3><p>${esc(T[lang]["wk.endP"])}</p><a href="#start" class="btn btn-dark"><span>${esc(T[lang]["wk.endB"])}</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></article>`;
   $$(".screen", g).forEach(s => msIO.observe(s));
   $$("article:not(.end)", g).forEach(a => {
-    a.addEventListener("click", () => { if (!matchMedia("(hover:hover)").matches) a.classList.toggle("go"); });
-    a.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); a.classList.toggle("go"); } });
+    a.addEventListener("click", () => { if (!matchMedia("(hover:hover)").matches) a.classList.toggle("peek"); });
+    a.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); a.classList.toggle("peek"); } });
   });
 }
 
